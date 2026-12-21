@@ -1,0 +1,130 @@
+{
+  "key": "bridge",
+  "title": "Agent Interoperability Hub",
+  "role": "Integration architect \u2022 Service desk",
+  "question": "Can both agents hand off this case?",
+  "story": "The contract agent must confirm coverage and the quality agent must clear the conversation. Reject mismatched case references and unavailable tools before the handoff.",
+  "labels": [
+    "Mismatched case",
+    "Aligned handoff"
+  ],
+  "good": {
+    "rows": [
+      {
+        "agent": "Contract",
+        "caseId": "CS1",
+        "result": "MATCH",
+        "mode": "Read",
+        "age": 1
+      },
+      {
+        "agent": "Voice",
+        "caseId": "CS1",
+        "result": "PASS",
+        "mode": "Read",
+        "age": 2
+      }
+    ]
+  },
+  "accent": "#106680",
+  "limits": "Connected checks call the two scoped JSON-RPC MCP tools with fixed synthetic examples in the same authenticated session. Case correlation is local. External A2A transport and native OAuth client invocation are separate release gates.",
+  "endpoint": "/api/x_snc_lp_bridge/bridge_checks/run",
+  "rules": {
+    "quorum": [
+      "Two independent checks",
+      "Wait for both agents."
+    ],
+    "correlation": [
+      "Same case",
+      "Reconcile the case IDs."
+    ],
+    "permission": [
+      "Read-only delegation",
+      "Remove write authority."
+    ],
+    "response": [
+      "Both tools cleared",
+      "Investigate the upstream decision or outage."
+    ],
+    "ttl": [
+      "Responses under 5 minutes",
+      "Discard expired responses and rerun both tools."
+    ]
+  },
+  "peers": [
+    {
+      "key": "intel",
+      "data": {
+        "rows": [
+          {
+            "source": "CRM",
+            "account": "North",
+            "contract": "C2",
+            "tier": "Premium",
+            "age": 1
+          },
+          {
+            "source": "Billing",
+            "account": "North",
+            "contract": "C2",
+            "tier": "Premium",
+            "age": 3
+          }
+        ]
+      },
+      "bad": {
+        "rows": [
+          {
+            "source": "CRM",
+            "account": "North",
+            "contract": "C2",
+            "tier": "Premium",
+            "age": 1
+          },
+          {
+            "source": "Billing",
+            "account": "North",
+            "contract": "C2",
+            "tier": "Expired",
+            "age": 3
+          }
+        ]
+      }
+    },
+    {
+      "key": "voice",
+      "data": {
+        "rows": [
+          {
+            "turn": "Greeting",
+            "reply": "Verify account",
+            "verified": "No",
+            "delay": 460
+          },
+          {
+            "turn": "Resolution",
+            "reply": "Transfer with context",
+            "verified": "Yes",
+            "delay": 900
+          }
+        ]
+      },
+      "bad": {
+        "rows": [
+          {
+            "turn": "Greeting",
+            "reply": "Verify account",
+            "verified": "No",
+            "delay": 460
+          },
+          {
+            "turn": "Resolution",
+            "reply": "Promise priority",
+            "verified": "Yes",
+            "delay": 1300
+          }
+        ]
+      }
+    }
+  ]
+}

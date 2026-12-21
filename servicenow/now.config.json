@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_lp_bridge",
+  "scopeId": "a70094d4534a54c3a0d4715f280f6f25",
+  "name": "Agent Interoperability Hub",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
