@@ -1,3 +1,13 @@
+# Agent Interoperability Hub Live
+
+Reconcile a handoff across a case, entitlement evidence and voice transcript.
+
+**[Download ServiceNow update set](https://github.com/leeonpassi/sn-agent-interoperability-hub/releases/download/live-v1.0.0/x_snc_wf_bridge.xml)** · [Installation and workflow guide](live/README.md) · [Source](live/)
+
+Import the XML in a development instance, preview and commit, then open **Agent Interoperability Hub → Live workspace**. The scoped app runs on ServiceNow and saves review outcomes. The earlier project below is separate and is not required for this release.
+
+---
+
 # Agent Interoperability Hub
 
 [![Verify](https://github.com/leeonpassi/sn-agent-interoperability-hub/actions/workflows/check.yml/badge.svg)](https://github.com/leeonpassi/sn-agent-interoperability-hub/actions/workflows/check.yml)
